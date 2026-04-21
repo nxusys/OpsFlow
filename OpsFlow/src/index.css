@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── Light palette (default) ──────────────────────────────────── */
+:root {
+  --color-background: #fbfbfa;
+  --color-foreground: #111827;
+  --color-card: #ffffff;
+  --color-border: #e5e7eb;
+  --color-primary: #0f172a;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: #6b7280;
+  --color-sidebar-bg: #fbfbfa;
+  --color-sidebar-border: #e5e7eb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fbfbfa;
+  --color-surface-hover: #f4f7fa;
+  --shadow-soft: 0 2px 8px -2px rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  --shadow-premium: 0 4px 12px -3px rgba(0, 0, 0, 0.06), 0 1px 4px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* ── Dark palette ─────────────────────────────────────────────── */
+:root.dark {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-card: #141416;
+  --color-border: #27272a;
+  --color-primary: #fafafa;
+  --color-primary-foreground: #09090b;
+  --color-muted: #18181b;
+  --color-muted-foreground: #a1a1aa;
+  --color-sidebar-bg: #0c0c0e;
+  --color-sidebar-border: #27272a;
+  --color-surface: #141416;
+  --color-surface-alt: #111113;
+  --color-surface-hover: #1c1c1f;
+  --shadow-soft: 0 2px 8px -2px rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
+  --shadow-premium: 0 4px 12px -3px rgba(0, 0, 0, 0.4), 0 1px 4px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Tell Tailwind about these tokens ─────────────────────────── */
+@theme {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-border: var(--color-border);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-premium: var(--shadow-premium);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors 
+           h-9 px-4 py-2 shadow-sm;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  .btn-primary:hover { opacity: 0.9; }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors 
+           h-9 px-4 py-2 shadow-sm;
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+  }
+  .btn-secondary:hover { background-color: var(--color-muted); }
+
+  .input-field {
+    @apply flex h-9 w-full rounded-md px-3 py-1 text-sm 
+           shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-foreground);
+  }
+  .input-field::placeholder { color: var(--color-muted-foreground); }
+  .input-field:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+
+  .card {
+    @apply rounded-xl;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .surface { background-color: var(--color-surface); }
+  .surface-alt { background-color: var(--color-surface-alt); }
+}
